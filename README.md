@@ -43,7 +43,15 @@ Meridian, Northline, Dalgren, Kessler & Vance, Corvid. Plus the trust team.
 ## Checks
 
 ```bash
-npx tsc --noEmit -p tsconfig.app.json
+npm run typecheck
 npx tsx src/lib/match.ts
 npm run build
 ```
+
+`npm run typecheck`, never a bare `npx tsc --noEmit`. The root `tsconfig.json`
+is solution-style — `"files": []` plus references to tsconfig.app.json and
+tsconfig.node.json — so a bare `tsc` compiles ZERO files and exits 0 no matter
+what is broken; references are only built when you point tsc at a real project
+or pass `-b`. Verified 2026-11-13: a planted type error passed the bare command
+and was caught by the script. The script runs both projects, so it also covers
+tsconfig.node.json, which the old `-p tsconfig.app.json` line missed.
