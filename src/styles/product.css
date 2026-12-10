@@ -540,12 +540,20 @@ body {
 .ow-container--fluid {
   max-width: none;
 }
+/* A fluid page gets a fluid header, so the brand lines up with the page gutter. */
+body:has(.ow-container--fluid) .ow-header__inner {
+  max-width: none;
+}
 .ow-container--flush {
   padding-block: 0;
 }
 @media (min-width: 768px) {
   .ow-container {
     padding: var(--p-space-800) var(--p-space-600);
+  }
+  /* Header gutter matches the page gutter, so the brand sits on the content edge. */
+  .ow-header__inner {
+    padding-inline: var(--p-space-600);
   }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
